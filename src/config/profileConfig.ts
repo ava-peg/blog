@@ -2,11 +2,11 @@ import type { ProfileConfig } from "../types/config";
 
 export const profileConfig: ProfileConfig = {
 	// 头像
-	avatar: "/assets/images/avatar.webp",
+	avatar: "/assets/images/avatar1.jpg",
 	// 名字
-	name: "Firefly",
+	name: "Gysonphila。",
 	// 个人签名
-	bio: "Hello, I'm Firefly.",
+	bio: "Hello, I'm Gysonphila.",
 
 	// 链接配置
 	// 已经预装的图标集：fa6-brands，fa6-regular，fa6-solid，material-symbols，simple-icons
@@ -18,7 +18,7 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "Bilibli",
 			icon: "fa6-brands:bilibili",
-			url: "https://space.bilibili.com/38932988",
+			url: "https://space.bilibili.com/3493091507963988",
 			showName: false,
 		},
 		{
@@ -34,10 +34,10 @@ export const profileConfig: ProfileConfig = {
 			showName: false,
 		},
 		{
-			name: "RSS",
-			icon: "material-symbols:rss-feed-rounded",
-			url: "/rss/",
-			showName: false,
+           name: "Website",
+           icon: "fa6-solid:globe",
+           url: "https://your-website.com",
+           showName: false,
 		},
 	],
 };
