@@ -1,0 +1,104 @@
+---
+interface Props {
+  password?: string;
+}
+
+const { password } = Astro.props;
+// 判断是否设置了有效密码
+const isLocked = password && password.length > 0;
+---
+
+{
+  !isLocked ? (
+    /* 1. 如果没有密码，直接显示内容 */
+    <slot />
+  ) : (
+    /* 2. 如果有密码，显示锁屏界面 */
+    <div class="content-locker-root">
+      
+      <div id="locked-content-container" class="hidden opacity-0 transition-opacity duration-500">
+        <slot />
+      </div>
+
+      <div id="password-overlay" class="my-8 p-8 bg-[var(--card-bg)] rounded-2xl border border-[var(--line-color)] text-center shadow-sm max-w-md mx-auto">
+        <div class="text-5xl mb-4">🔒</div>
+        <h3 class="text-xl font-bold mb-2 text-[var(--content-text)]">受保护的文章</h3>
+        <p class="text-sm text-[var(--content-text-light)] mb-6">请输入密码以继续阅读</p>
+        
+        <div class="flex gap-2">
+          <input 
+            type="password" 
+            id="pwd-input" 
+            class="flex-1 px-4 py-2 rounded-lg bg-[var(--page-bg)] border border-[var(--line-color)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] text-[var(--content-text)]"
+            placeholder="输入密码..."
+          />
+          <button 
+            id="unlock-btn"
+            class="px-5 py-2 bg-[var(--primary)] text-white font-bold rounded-lg hover:brightness-110 active:scale-95 transition-all"
+          >
+            解锁
+          </button>
+        </div>
+        <p id="err-msg" class="text-red-500 text-xs mt-3 hidden animate-pulse">密码错误，请重试</p>
+      </div>
+
+    </div>
+
+    <script define:vars={{ password }}>
+      const storageKey = 'unlocked_posts'; // 本地存储 Key
+      const currentPath = window.location.pathname; // 当前文章路径
+      
+      const overlay = document.getElementById('password-overlay');
+      const content = document.getElementById('locked-content-container');
+      const input = document.getElementById('pwd-input');
+      const btn = document.getElementById('unlock-btn');
+      const errMsg = document.getElementById('err-msg');
+
+      // 解锁函数
+      function doUnlock() {
+        if(!overlay || !content) return;
+        overlay.style.display = 'none';
+        content.classList.remove('hidden');
+        // 简单的淡入动画
+        requestAnimationFrame(() => {
+            content.classList.remove('opacity-0');
+        });
+      }
+
+      // 验证函数
+      function checkPass() {
+        if (input.value === password) {
+          // 1. 密码正确：解锁并保存状态
+          const unlockedMap = JSON.parse(localStorage.getItem(storageKey) || '{}');
+          unlockedMap[currentPath] = true;
+          localStorage.setItem(storageKey, JSON.stringify(unlockedMap));
+          doUnlock();
+        } else {
+          // 2. 密码错误：显示提示
+          errMsg.classList.remove('hidden');
+          input.classList.add('border-red-500');
+          setTimeout(() => {
+            input.classList.remove('border-red-500');
+          }, 500);
+        }
+      }
+
+      // 初始化：检查是否之前已经解锁过
+      const unlockedMap = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      if (unlockedMap[currentPath]) {
+        doUnlock();
+      }
+
+      // 绑定事件
+      if(btn) btn.addEventListener('click', checkPass);
+      if(input) input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkPass();
+      });
+      if(input) input.addEventListener('input', () => errMsg.classList.add('hidden'));
+    </script>
+  )
+}
+
+<style>
+  .hidden { display: none !important; }
+</style>

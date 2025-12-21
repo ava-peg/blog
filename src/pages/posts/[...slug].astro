@@ -24,6 +24,7 @@ import { sponsorConfig } from "@/config/sponsorConfig";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
 import { processCoverImageSync } from "@/utils/image-utils";
 import { url } from "@/utils/url-utils";
+import ContentLocker from "@components/comment/ContentLocker.astro";
 export async function getStaticPaths() {
 	const blogEntries = await getSortedPosts();
 	return blogEntries.map((entry) => {
@@ -178,7 +179,10 @@ const jsonLd = {
       }
 
       <Markdown class="mb-6 markdown-content onload-animation">
-        <Content />
+        {/* ✅ 使用 ContentLocker 包裹 Content，并传入密码 */}
+        <ContentLocker password={entry.data.password}>
+           <Content />
+        </ContentLocker>
       </Markdown>
 
       {/* 赞助按钮 */}
