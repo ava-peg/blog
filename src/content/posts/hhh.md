@@ -7,7 +7,7 @@ description: '写给在济南的刘世涵，关于他的童心、球场上的挥
 image: "./images/shihan.jpg"
 password: "15128991293"
 tags: [给朋友的信, 生活, 随笔, 友情, 跨越山海]
-category: '生活记录'
+category: '个人记录'
 draft: false
 ---
 

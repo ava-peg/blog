@@ -27,7 +27,7 @@ export const siteConfig: SiteConfig = {
 	lang: SITE_LANG,
 
 	themeColor: {
-		hue: 165, // 主题色的默认色相，范围从 0 到 360。例如：红色：0，青色：200，蓝绿色：250，粉色：345
+		hue: 250, // 主题色的默认色相，范围从 0 到 360。例如：红色：0，青色：200，蓝绿色：250，粉色：345
 		fixed: false, // 对访问者隐藏主题色选择器
 		defaultMode: "system", // 默认模式："light" 亮色，"dark" 暗色，"system" 跟随系统
 	},
@@ -99,9 +99,11 @@ export const siteConfig: SiteConfig = {
 		// 背景图片配置
 		src: {
 			// 桌面背景图片
-			desktop: "/assets/images/d1.webp",
-			// 移动背景图片
-			mobile: "/assets/images/m3.webp",
+			desktop: 
+				"/assets/images/d3.png", 
+			// 移动端轮播图列表 (如果不改这里，手机上还是只显示一张)
+			mobile: 
+				"/assets/images/m3.webp",
 		},
 
 		// Banner模式特有配置
@@ -115,15 +117,15 @@ export const siteConfig: SiteConfig = {
 				// 主页显示自定义文本（全局开关）
 				enable: true,
 				// 主页横幅主标题
-				title: "A Good Day!",
+				title: "Blue Reverie",
 				// 主页横幅副标题
 				subtitle: [
-					"In Reddened Chrysalis, I Once Rest",
-					"From Shattered Sky, I Free Fall",
-					"Amidst Silenced Stars, I Deep Sleep",
-					"Upon Lighted Fyrefly, I Soon Gaze",
-					"From Undreamt Night, I Thence Shine",
-					"In Finalized Morrow, I Full Bloom",
+					"世间好物不坚牢，彩云易散琉璃脆",
+					"遗憾是常态，人生哪能多如意",
+                    "听闻远方有你，动身跋涉千里",
+                    "后来，我们什么都有了，却没有了我们",
+                    "总有人山高路远，为你而来",
+                    "鲸落海底，哺育众生；我落人间，不仅是凑数",
 				],
 				typewriter: {
 					//打字机开启 → 循环显示所有副标题

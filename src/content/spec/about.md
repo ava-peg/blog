@@ -1,6 +1,10 @@
 # 关于我 / About Me
 
-你好！我是 **夏叶** ，一个在数字世界中默默无闻的一片叶子。
+你好！我是 **Gysonphila.** ，一个在数字世界中默默无闻的一片叶子。
+
+## 🌟 我的技能
+- **编程语言**: Java, Python, Rust
+- **Web 开发**: Vue, Astro, Spring Boot
 
 ## 🛠️ 关于本站
 
@@ -22,16 +26,6 @@
 ::github{repo="CuteLeaf/Firefly"}
 
 ::github{repo="saicaca/fuwari"}
-
-
-## 📫 联系方式
-
-如果你想和我交流技术问题，分享有趣的想法，或者只是想打个招呼，欢迎通过以下方式联系我：
-
-- 💻 **GitHub**: [CuteLeaf](https://github.com/CuteLeaf)
-- ✉️ **Email**: [xiaye@msn.com](mailto:xiaye@msn.com)
-
----
 
 *感谢你的来访！希望在这里能找到对你有用的内容！*
 
